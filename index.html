@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flappy Birds by Joshua - Official Website</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0D1117; /* Dark background */
+            color: #C9D1D9; /* Light text */
+        }
+        .hero-bg {
+            background: linear-gradient(rgba(13, 17, 23, 0.8), rgba(13, 17, 23, 1)), url('https://placehold.co/1920x1080/0D1117/A3E635?text=Game+Artwork') no-repeat center center;
+            background-size: cover;
+        }
+        .glass-effect {
+            background: rgba(22, 27, 34, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(48, 54, 61, 0.5);
+        }
+        .btn-primary {
+            @apply bg-lime-600 text-white font-bold py-3 px-8 rounded-lg shadow-lg transform transition-transform duration-300 hover:bg-lime-500 hover:scale-105;
+        }
+         .btn-secondary {
+            @apply bg-gray-700 text-white font-bold py-3 px-8 rounded-lg shadow-lg transform transition-transform duration-300 hover:bg-gray-600 hover:scale-105;
+        }
+        .btn-play {
+            @apply bg-white text-gray-900 font-bold py-3 px-8 rounded-lg shadow-lg transform transition-transform duration-300 hover:bg-gray-200 hover:scale-105;
+        }
+        .section-title {
+            @apply text-4xl font-extrabold text-white mb-4 text-center;
+        }
+        .section-subtitle {
+            @apply text-lg text-gray-400 mb-12 text-center max-w-2xl mx-auto;
+        }
+        .leaderboard-row:nth-child(odd) {
+            background-color: rgba(22, 27, 34, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div id="user-id-display" class="fixed bottom-4 right-4 bg-lime-500 text-black text-xs font-bold p-2 rounded-lg shadow-lg z-50">
+        Connecting...
+    </div>
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-effect">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-white">
+                Flappy Birds <span class="text-lime-500">by Joshua</span>
+            </a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="text-gray-300 hover:text-lime-500 transition duration-300">About</a>
+                <a href="#leaderboard" class="text-gray-300 hover:text-lime-500 transition duration-300">Leaderboard</a>
+                <a href="#features" class="text-gray-300 hover:text-lime-500 transition duration-300">Features</a>
+                <a href="#gallery" class="text-gray-300 hover:text-lime-500 transition duration-300">Gallery</a>
+            </div>
+            <a href="#preorder" class="hidden md:block bg-lime-600 text-white font-semibold py-2 px-6 rounded-lg hover:bg-lime-500 transition duration-300">Pre-order Now</a>
+            <button id="mobile-menu-button" class="md:hidden text-white focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="#about" class="block py-2 px-4 text-sm text-gray-300 hover:bg-gray-700">About</a>
+            <a href="#leaderboard" class="block py-2 px-4 text-sm text-gray-300 hover:bg-gray-700">Leaderboard</a>
+            <a href="#features" class="block py-2 px-4 text-sm text-gray-300 hover:bg-gray-700">Features</a>
+            <a href="#gallery" class="block py-2 px-4 text-sm text-gray-300 hover:bg-gray-700">Gallery</a>
+            <a href="#preorder" class="block py-2 px-4 text-sm text-gray-300 hover:bg-gray-700">Pre-order Now</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-bg min-h-screen flex items-center justify-center pt-20">
+            <div class="text-center text-white p-4">
+                <h1 class="text-5xl md:text-7xl font-extrabold leading-tight mb-4 animate-fade-in-down">A Classic Reimagined.</h1>
+                <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto animate-fade-in-up">The legendary challenge returns with stunning new visuals, dynamic physics, and endless fun. Prepare your thumbs.</p>
+                <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-4">
+                    <button id="play-game-btn" class="btn-play">Play The Game</button>
+                    <a href="#preorder" class="btn-primary">Pre-order on Steam</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About the Game Section -->
+        <section id="about" class="py-20 bg-[#161B22]">
+            <div class="container mx-auto px-6">
+                <h2 class="section-title">The Sky is Calling</h2>
+                <p class="section-subtitle">
+                    "Flappy Birds by Joshua" is my personal love letter to the simple, yet maddeningly addictive, gameplay that captured the world. I've rebuilt the experience from the ground up with a modern engine, focusing on precise controls, beautiful hand-drawn art, and features that both veterans and newcomers will love.
+                </p>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="md:w-1/2">
+                         <img src="https://placehold.co/600x400/161B22/A3E635?text=Gameplay+in+Action" alt="Game Screenshot" class="rounded-2xl shadow-2xl w-full">
+                    </div>
+                    <div class="md:w-1/2">
+                        <h3 class="text-3xl font-bold text-white mb-4">More Than Just Tapping</h3>
+                        <p class="text-gray-400 mb-4">
+                            It's not just about navigating pipes. It's about mastering the rhythm. Every tap is a decision, every gap a new puzzle. I've introduced dynamic weather systems that change the feel of each run, and hidden secrets in the world for dedicated players to discover. This is the Flappy Bird you know, evolved.
+                        </p>
+                        <p class="text-gray-400">
+                           - Joshua, Lead Developer
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leaderboard Section -->
+        <section id="leaderboard" class="py-20">
+            <div class="container mx-auto px-6">
+                <h2 class="section-title">Global Leaderboard</h2>
+                <p class="section-subtitle">See how you stack up against the best flappers in the world. Scores update in real-time!</p>
+                <div class="glass-effect rounded-2xl p-6 max-w-4xl mx-auto">
+                    <table class="w-full text-white">
+                        <thead>
+                            <tr class="border-b border-gray-600">
+                                <th class="text-left p-3">Rank</th>
+                                <th class="text-left p-3">Player ID</th>
+                                <th class="text-right p-3">High Score</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body">
+                           <!-- Scores will be dynamically inserted here -->
+                           <tr><td colspan="3" class="text-center p-4">Loading scores...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-20 bg-[#161B22]">
+            <div class="container mx-auto px-6">
+                <h2 class="section-title">Game Features</h2>
+                <p class="section-subtitle">Engineered for endless replayability and challenge.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Feature Card 1 -->
+                    <div class="glass-effect p-8 rounded-2xl text-center transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="flex justify-center mb-4">
+                           <svg class="w-16 h-16 text-lime-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h5M5.46 18.54a9 9 0 100-12.08L1 12"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Infinite Levels</h3>
+                        <p class="text-gray-400">Procedurally generated levels ensure that no two runs are ever the same. The challenge constantly evolves.</p>
+                    </div>
+                    <!-- Feature Card 2 -->
+                    <div class="glass-effect p-8 rounded-2xl text-center transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="flex justify-center mb-4">
+                            <svg class="w-16 h-16 text-lime-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Customize Your Bird</h3>
+                        <p class="text-gray-400">Unlock dozens of unique skins, trails, and special effects. Play with a bird that truly represents your style.</p>
+                    </div>
+                    <!-- Feature Card 3 -->
+                    <div class="glass-effect p-8 rounded-2xl text-center transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="flex justify-center mb-4">
+                            <svg class="w-16 h-16 text-lime-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Global Leaderboards</h3>
+                        <p class="text-gray-400">Compete against friends and players worldwide. Can you claim the #1 spot and achieve legendary status?</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="py-20 bg-[#161B22]">
+            <div class="container mx-auto px-6">
+                <h2 class="section-title">Visuals from the Sky</h2>
+                <p class="section-subtitle">A glimpse into the vibrant world I've created. Explore different biomes, from serene sunrises to treacherous storms.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="group relative">
+                        <img src="https://placehold.co/600x400/0D1117/A3E635?text=Sunrise+Level" alt="Game Screenshot 1" class="rounded-lg w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-300 flex items-center justify-center">
+                            <p class="text-white text-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300">Serene Sunrise</p>
+                        </div>
+                    </div>
+                    <div class="group relative">
+                        <img src="https://placehold.co/600x400/0D1117/A3E635?text=Night+City" alt="Game Screenshot 2" class="rounded-lg w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-300 flex items-center justify-center">
+                             <p class="text-white text-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300">Night Cityscape</p>
+                        </div>
+                    </div>
+                     <div class="group relative col-span-1 sm:col-span-2 lg:col-span-1">
+                        <img src="https://placehold.co/600x400/0D1117/A3E635?text=Stormy+Weather" alt="Game Screenshot 3" class="rounded-lg w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-300 flex items-center justify-center">
+                            <p class="text-white text-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300">Stormy Passage</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Pre-order Section -->
+        <section id="preorder" class="py-24" style="background: linear-gradient(rgba(13, 17, 23, 0.9), rgba(13, 17, 23, 0.9)), url('https://placehold.co/1920x800/0D1117/A3E635?text=') no-repeat center center; background-size: cover;">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-4xl font-extrabold text-white mb-4">Get Ready to Fly!</h2>
+                <p class="text-lg text-gray-300 mb-8 max-w-2xl mx-auto">Pre-order now to get exclusive access to the 'Golden Bird' skin and be the first to play on launch day.</p>
+                <a href="#" class="btn-primary text-lg">Secure Your Copy on Steam</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Game Modal -->
+    <div id="game-modal" class="hidden fixed inset-0 bg-black bg-opacity-80 z-50 flex items-center justify-center p-4">
+        <div class="relative w-full max-w-4xl aspect-video bg-gray-800 rounded-lg shadow-2xl flex items-center justify-center">
+            <!-- Map Selector -->
+            <div id="map-selector" class="text-white text-center">
+                <h2 class="text-4xl font-bold mb-8">Select a Map</h2>
+                <div class="flex flex-col sm:flex-row gap-6">
+                    <button class="map-choice-btn" data-map="day">
+                        <img src="https://placehold.co/200x120/87CEEB/FFFFFF?text=Classic+Day" class="rounded-md mb-2">
+                        Classic Day
+                    </button>
+                    <button class="map-choice-btn" data-map="night">
+                        <img src="https://placehold.co/200x120/0D1117/FBBF24?text=Night+City" class="rounded-md mb-2">
+                        Night City
+                    </button>
+                    <button class="map-choice-btn" data-map="volcano">
+                        <img src="https://placehold.co/200x120/4D2D2D/FF8C00?text=Volcanic+Core" class="rounded-md mb-2">
+                        Volcanic Core
+                    </button>
+                </div>
+            </div>
+            <canvas id="game-canvas" class="hidden w-full h-full"></canvas>
+            <button id="close-game-btn" class="absolute top-2 right-2 text-white bg-red-600 rounded-full w-8 h-8 flex items-center justify-center font-bold text-lg z-10">&times;</button>
+             <button id="pause-game-btn" class="hidden absolute top-2 left-2 text-white bg-gray-600 rounded-full w-8 h-8 flex items-center justify-center font-bold text-lg z-10">||</button>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="bg-[#161B22] py-8">
+        <div class="container mx-auto px-6 text-center text-gray-400">
+            <p>&copy; 2025 Joshua's Games. All Rights Reserved.</p>
+            <p class="text-sm">"Flappy Birds by Joshua" is a fan-made project and is not affiliated with the original creator.</p>
+            <div class="flex justify-center space-x-6 mt-4">
+                <a href="#" class="hover:text-lime-500 transition duration-300">Twitter</a>
+                <a href="#" class="hover:text-lime-500 transition duration-300">Discord</a>
+                <a href="#" class="hover:text-lime-500 transition duration-300">Steam</a>
+            </div>
+        </div>
+    </footer>
+    
+    <script type="module">
+        // Firebase Imports
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, onSnapshot, collection, query } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // --- Firebase Setup ---
+        let app, db, auth, userId;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+
+        async function initializeFirebase() {
+            if (Object.keys(firebaseConfig).length > 0) {
+                app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                onAuthStateChanged(auth, user => {
+                    if (user) {
+                        userId = user.uid;
+                        document.getElementById('user-id-display').textContent = `Player ID: ${userId}`;
+                        setupLeaderboardListener();
+                    }
+                });
+
+                try {
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                } catch (error) {
+                    console.error("Firebase Auth Error:", error);
+                    document.getElementById('user-id-display').textContent = "Auth Failed";
+                }
+            } else {
+                console.warn("Firebase config not found. Leaderboard will be disabled.");
+                document.getElementById('user-id-display').textContent = "Offline Mode";
+            }
+        }
+        
+        function setupLeaderboardListener() {
+            const scoresCollection = collection(db, `/artifacts/${appId}/public/data/scores`);
+            const q = query(scoresCollection);
+
+            onSnapshot(q, (snapshot) => {
+                const scores = [];
+                snapshot.forEach(doc => {
+                    scores.push({ id: doc.id, ...doc.data() });
+                });
+                
+                scores.sort((a, b) => b.score - a.score);
+                
+                const leaderboardBody = document.getElementById('leaderboard-body');
+                leaderboardBody.innerHTML = ''; // Clear previous entries
+
+                if (scores.length === 0) {
+                    leaderboardBody.innerHTML = '<tr><td colspan="3" class="text-center p-4">No scores yet. Be the first!</td></tr>';
+                    return;
+                }
+
+                scores.slice(0, 10).forEach((score, index) => { // Show top 10
+                    const row = document.createElement('tr');
+                    row.className = 'leaderboard-row';
+                    row.innerHTML = `
+                        <td class="p-3">${index + 1}</td>
+                        <td class="p-3 truncate">${score.id}</td>
+                        <td class="p-3 text-right font-bold">${score.score}</td>
+                    `;
+                    leaderboardBody.appendChild(row);
+                });
+            }, (error) => {
+                console.error("Error fetching leaderboard: ", error);
+                const leaderboardBody = document.getElementById('leaderboard-body');
+                leaderboardBody.innerHTML = '<tr><td colspan="3" class="text-center p-4">Error loading scores.</td></tr>';
+            });
+        }
+        
+        async function updateUserScore(newScore) {
+            if (!userId) return;
+
+            const scoreRef = doc(db, `/artifacts/${appId}/public/data/scores`, userId);
+            try {
+                const docSnap = await getDoc(scoreRef);
+                const currentHighScore = docSnap.exists() ? docSnap.data().score : 0;
+                
+                if (newScore > currentHighScore) {
+                    await setDoc(scoreRef, { score: newScore });
+                }
+            } catch (error) {
+                console.error("Error updating score: ", error);
+            }
+        }
+
+        initializeFirebase();
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        const mobileMenuLinks = mobileMenu.getElementsByTagName('a');
+        for(let link of mobileMenuLinks) {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        }
+
+        // --- Game Modal and Logic ---
+        const playGameBtn = document.getElementById('play-game-btn');
+        const closeGameBtn = document.getElementById('close-game-btn');
+        const pauseGameBtn = document.getElementById('pause-game-btn');
+        const gameModal = document.getElementById('game-modal');
+        const mapSelector = document.getElementById('map-selector');
+        const canvas = document.getElementById('game-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let animationFrameId;
+        let bird, pipes, score, personalHighscore, gameState, currentMap, frameCount, sceneryElements;
+
+        // Sound Effects
+        const synth = new Tone.Synth().toDestination();
+        const playSound = (note, duration) => Tone.loaded().then(() => synth.triggerAttackRelease(note, duration));
+        const sounds = {
+            flap: () => playSound("C5", "8n"),
+            score: () => playSound("E5", "8n"),
+            crash: () => playSound("C4", "4n"),
+        };
+
+        const birdSettings = { x: 150, y: 200, radius: 20, gravity: 0.5, lift: -10, velocity: 0, rotation: 0 };
+        const pipeSettings = { width: 80, gap: 200, spawnRate: 90 };
+        
+        const maps = {
+            day: { name: 'Classic Day', background: '#87CEEB', pipeColors: ['#75e85d', '#4caf50'], birdColor: 'orange', sceneryFunc: generateClouds },
+            night: { name: 'Night City', background: '#0D1117', pipeColors: ['#5A67D8', '#434190'], birdColor: '#FBBF24', sceneryFunc: generateBuildings },
+            volcano: { name: 'Volcanic Core', background: '#4D2D2D', pipeColors: ['#8D2B2B', '#5C1D1D'], birdColor: '#9CA3AF', sceneryFunc: generateLava }
+        };
+
+        function generateScenery(generator, count) {
+            return Array.from({ length: count }, generator);
+        }
+        function generateClouds() { return generateScenery(() => ({ x: Math.random() * canvas.width, y: Math.random() * (canvas.height / 2), radius: Math.random() * 20 + 10, speed: Math.random() * 0.5 + 0.2 }), 10); }
+        function generateBuildings() { return generateScenery(() => ({ x: Math.random() * canvas.width, y: canvas.height, width: Math.random() * 50 + 20, height: Math.random() * (canvas.height / 2) + 50, speed: 0.1 }), 20); }
+        function generateLava() { return generateScenery(() => ({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, radius: Math.random() * 3 + 1, speed: Math.random() * 2 + 1, color: Math.random() > 0.5 ? '#FF8C00' : '#FF4500' }), 100); }
+
+        function drawScenery() {
+            const scaledWidth = canvas.width / (window.devicePixelRatio || 1);
+            const scaledHeight = canvas.height / (window.devicePixelRatio || 1);
+            if (currentMap.name === 'Classic Day') {
+                sceneryElements.forEach(cloud => {
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+                    ctx.beginPath();
+                    ctx.arc(cloud.x, cloud.y, cloud.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                    cloud.x -= cloud.speed;
+                    if (cloud.x + cloud.radius < 0) cloud.x = scaledWidth + cloud.radius;
+                });
+            } else if (currentMap.name === 'Night City') {
+                 sceneryElements.forEach(b => {
+                    ctx.fillStyle = '#1A202C';
+                    ctx.fillRect(b.x, scaledHeight - b.height, b.width, b.height);
+                    if (Math.random() > 0.95) { // Twinkling windows
+                        ctx.fillStyle = 'yellow';
+                        ctx.fillRect(b.x + b.width/4, scaledHeight - b.height/2, 5, 5);
+                    }
+                    b.x -= b.speed;
+                    if (b.x + b.width < 0) b.x = scaledWidth + b.width;
+                });
+            } else if (currentMap.name === 'Volcanic Core') {
+                 sceneryElements.forEach(particle => {
+                    ctx.fillStyle = particle.color;
+                    ctx.beginPath();
+                    ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                    particle.y -= particle.speed;
+                    if (particle.y < 0) { particle.y = scaledHeight; particle.x = Math.random() * scaledWidth; }
+                });
+            }
+        }
+        
+        async function initializeGame(mapId) {
+            currentMap = maps[mapId];
+            bird = { ...birdSettings, color: currentMap.birdColor };
+            pipes = [];
+            score = 0;
+            
+            if(userId) {
+                const scoreRef = doc(db, `/artifacts/${appId}/public/data/scores`, userId);
+                const docSnap = await getDoc(scoreRef);
+                personalHighscore = docSnap.exists() ? docSnap.data().score : 0;
+            } else {
+                personalHighscore = 0;
+            }
+
+            gameState = 'start';
+            frameCount = 0;
+            
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.scale(dpr, dpr);
+            
+            sceneryElements = currentMap.sceneryFunc();
+        }
+        
+        function drawBird() {
+            ctx.save();
+            ctx.translate(bird.x, bird.y);
+            ctx.rotate(bird.rotation);
+            ctx.fillStyle = bird.color;
+            ctx.beginPath();
+            ctx.arc(0, 0, bird.radius, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawPipes() {
+            pipes.forEach(pipe => {
+                const gradient = ctx.createLinearGradient(pipe.x, 0, pipe.x + pipe.width, 0);
+                gradient.addColorStop(0, currentMap.pipeColors[0]);
+                gradient.addColorStop(1, currentMap.pipeColors[1]);
+                ctx.fillStyle = gradient;
+                const scaledHeight = canvas.height / (window.devicePixelRatio || 1);
+                ctx.fillRect(pipe.x, 0, pipe.width, pipe.top);
+                ctx.fillRect(pipe.x, pipe.top + pipe.gap, pipe.width, scaledHeight - pipe.top - pipe.gap);
+            });
+        }
+
+        function drawUI() {
+            ctx.fillStyle = 'white';
+            ctx.font = '30px Inter';
+            const scaledWidth = canvas.width / (window.devicePixelRatio || 1);
+            if (gameState === 'start') {
+                ctx.textAlign = 'center';
+                ctx.fillText('Click or Press Space to Start', scaledWidth / 2, 100);
+            }
+            if (gameState === 'playing' || gameState === 'gameOver') {
+                ctx.font = '40px Inter';
+                ctx.textAlign = 'left';
+                ctx.fillText(`Score: ${score}`, 20, 50);
+            }
+            if (gameState === 'gameOver') {
+                ctx.textAlign = 'center';
+                ctx.font = '60px Inter';
+                ctx.fillText('Game Over', scaledWidth / 2, scaledWidth / 4);
+                ctx.font = '30px Inter';
+                ctx.fillText(`Score: ${score}`, scaledWidth / 2, scaledWidth / 4 + 50);
+                ctx.fillText(`Your Best: ${personalHighscore}`, scaledWidth / 2, scaledWidth / 4 + 90);
+                ctx.font = '20px Inter';
+                ctx.fillText('Click to play again', scaledWidth / 2, scaledWidth / 4 + 130);
+            }
+             if (gameState === 'paused') {
+                ctx.textAlign = 'center';
+                ctx.font = '60px Inter';
+                ctx.fillText('Paused', scaledWidth / 2, scaledWidth / 3);
+            }
+        }
+        
+        function update() {
+            if (gameState !== 'playing') return;
+            const scaledHeight = canvas.height / (window.devicePixelRatio || 1);
+
+            bird.velocity += bird.gravity;
+            bird.y += bird.velocity;
+            bird.rotation = Math.min(Math.max(-0.5, bird.velocity * 0.05), 1.0);
+
+            if (frameCount % pipeSettings.spawnRate === 0) {
+                const topHeight = Math.random() * (scaledHeight - pipeSettings.gap - 150) + 75;
+                pipes.push({ x: canvas.width, top: topHeight, width: pipeSettings.width, gap: pipeSettings.gap, passed: false });
+            }
+            pipes.forEach(pipe => {
+                pipe.x -= 5;
+                if (!pipe.passed && bird.x > pipe.x + pipe.width) {
+                    score++;
+                    sounds.score();
+                    pipe.passed = true;
+                    if (score > personalHighscore) {
+                        personalHighscore = score;
+                    }
+                }
+            });
+            pipes = pipes.filter(pipe => pipe.x + pipe.width > 0);
+
+            const birdRect = { left: bird.x - bird.radius, right: bird.x + bird.radius, top: bird.y - bird.radius, bottom: bird.y + bird.radius };
+            if (birdRect.bottom > scaledHeight || birdRect.top < 0) {
+                sounds.crash();
+                gameState = 'gameOver';
+                updateUserScore(score);
+            }
+            pipes.forEach(pipe => {
+                if (birdRect.right > pipe.x && birdRect.left < pipe.x + pipe.width) {
+                    if (birdRect.top < pipe.top || birdRect.bottom > pipe.top + pipe.gap) {
+                        sounds.crash();
+                        gameState = 'gameOver';
+                        updateUserScore(score);
+                    }
+                }
+            });
+            frameCount++;
+        }
+
+        function gameLoop() {
+            const scaledWidth = canvas.width / (window.devicePixelRatio || 1);
+            const scaledHeight = canvas.height / (window.devicePixelRatio || 1);
+            ctx.fillStyle = currentMap.background;
+            ctx.fillRect(0, 0, scaledWidth, scaledHeight);
+            
+            drawScenery();
+            drawPipes();
+            drawBird();
+            update();
+            drawUI();
+            
+            animationFrameId = requestAnimationFrame(gameLoop);
+        }
+
+        async function handleInput() {
+             if (gameState === 'playing') {
+                bird.velocity = bird.lift;
+                sounds.flap();
+            } else if (gameState === 'start') {
+                gameState = 'playing';
+                sounds.flap();
+            } else if (gameState === 'gameOver') {
+                await initializeGame(Object.keys(maps).find(key => maps[key].name === currentMap.name));
+                gameState = 'playing';
+                sounds.flap();
+            }
+        }
+        
+        function togglePause() {
+            if (gameState === 'playing') {
+                gameState = 'paused';
+                pauseGameBtn.innerHTML = '▶';
+            } else if (gameState === 'paused') {
+                gameState = 'playing';
+                pauseGameBtn.innerHTML = '||';
+            }
+        }
+
+        playGameBtn.addEventListener('click', () => {
+            gameModal.classList.remove('hidden');
+            mapSelector.classList.remove('hidden');
+            canvas.classList.add('hidden');
+            pauseGameBtn.classList.add('hidden');
+        });
+        
+        document.querySelectorAll('.map-choice-btn').forEach(button => {
+            button.addEventListener('click', async (e) => {
+                const mapId = e.currentTarget.dataset.map;
+                mapSelector.classList.add('hidden');
+                canvas.classList.remove('hidden');
+                pauseGameBtn.classList.remove('hidden');
+                await initializeGame(mapId);
+                gameLoop();
+            });
+        });
+
+        closeGameBtn.addEventListener('click', () => {
+            gameModal.classList.add('hidden');
+            cancelAnimationFrame(animationFrameId);
+            gameState = 'mapSelect'; // Reset state for next open
+        });
+        
+        pauseGameBtn.addEventListener('click', togglePause);
+        
+        canvas.addEventListener('mousedown', () => Tone.start().then(handleInput));
+        window.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' && !gameModal.classList.contains('hidden')) {
+                e.preventDefault();
+                Tone.start().then(handleInput);
+            }
+            if (e.code === 'KeyP' && (gameState === 'playing' || gameState === 'paused')) {
+                togglePause();
+            }
+        });
+    </script>
+
+</body>
+</html>
+
